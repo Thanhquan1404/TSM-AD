@@ -1,0 +1,73 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tsmad"
+version = "0.1.0"
+description = "TSM-AD: A Tuning-Free Spectral Manifold Metric for Tabular Anomaly Detection."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Thanh-Quan Nguyen", email = "23521266@gm.uit.edu.vn" },
+    { name = "Van-Hoi Nguyen", email = "hoinv@uit.edu.vn" },
+]
+keywords = [
+    "anomaly-detection",
+    "outlier-detection",
+    "one-class-classification",
+    "spectral-manifold",
+    "graph-laplacian",
+    "tabular-data",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "numpy>=1.24.0",
+    "scipy>=1.11.0",
+    "scikit-learn>=1.3.0",
+]
+
+[project.optional-dependencies]
+viz = [
+    "matplotlib>=3.8.0",
+]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.6.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/Thanhquan1404/TSM-AD"
+Repository = "https://github.com/Thanhquan1404/TSM-AD"
+Issues = "https://github.com/Thanhquan1404/TSM-AD/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["tsmad*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+src = ["tsmad", "examples", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["tsmad"]
